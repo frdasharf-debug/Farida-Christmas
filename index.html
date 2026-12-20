@@ -1,354 +1,219 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farida & Mohamed ❤️</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#210407;
- color:#fff3d6;
- font-family:Georgia,serif;
- text-align:center;
- min-height:100vh;
-}
+body{margin:0;background:#080b0a;color:#fff3d6;font-family:Georgia,serif;text-align:center}
+section{display:none;min-height:100vh;padding:35px 16px;align-items:center;justify-content:center}
+section.active{display:flex}
+.panel{width:min(650px,100%);margin:auto}
+h1{color:#e8c77b}
+p{line-height:1.9}
 button{font:inherit;cursor:pointer}
-.screen{max-width:760px;margin:auto;padding:25px 15px}
-.hidden{display:none!important}
-h1{color:#f4c477}
-.panel{
- background:#fff4d6;color:#421b17;
- border-radius:18px;padding:25px 18px;
- line-height:2;font-size:19px;
- box-shadow:0 5px 20px #0008;
-}
-.btn{
- background:#fff0ce;color:#401b17;
- border:0;border-radius:35px;
- padding:13px 30px;margin:12px;
- font-size:19px;
-}
-.small{color:#e6bd82;font-size:14px}
-.counter{
- display:flex;justify-content:center;
- gap:9px;flex-wrap:wrap;margin:20px 0;
- direction:ltr;
-}
-.unit{
- background:#4b1718;border:1px solid #c99a56;
- border-radius:12px;padding:12px 8px;
- min-width:68px;
-}
-.unit strong{display:block;font-size:25px;color:#ffe1a5}
-.unit span{font-size:11px}
-#treeArea{position:relative;margin:30px auto;max-width:560px}
-#tree{font-size:190px;line-height:1.2;filter:drop-shadow(0 0 15px #d7a24a)}
-#ornaments{
- position:absolute;inset:0;
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- align-content:center;
- padding:35px 15px;
-}
-.ornament{
- opacity:0;
- transform:translateY(-180px) rotate(-12deg);
- animation:hang 1.1s ease forwards;
- position:relative;
-}
-@keyframes hang{
- 0%{opacity:0;transform:translateY(-180px) rotate(-12deg)}
- 70%{opacity:1;transform:translateY(8px) rotate(5deg)}
- 100%{opacity:1;transform:translateY(0) rotate(0)}
-}
-.photo{
- width:100%;height:125px;object-fit:cover;
- border:5px solid #eac18a;
- border-radius:10px;
- box-shadow:0 4px 12px #0009;
- cursor:pointer;
-}
-.hanger{
- width:3px;height:25px;
- background:#d5a34e;margin:auto;
-}
-.caption{font-size:13px;color:#ffe1a5;margin-top:5px}
-#photoViewer{
- position:fixed;inset:0;background:#000e;
- display:none;align-items:center;justify-content:center;
- padding:20px;z-index:10;
-}
-#photoViewer .panel{max-width:450px;width:100%}
-#photoViewer img{width:100%;max-height:55vh;object-fit:contain}
-.memory-list{line-height:2.2;text-align:right}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
-.snowflake{
- position:absolute;top:-20px;color:white;
- animation:fall linear infinite;opacity:.8;
-}
-@keyframes fall{to{transform:translateY(110vh)}}
+.btn{background:#b89148;color:#111;border:0;border-radius:25px;padding:13px 28px;margin:15px;font-size:17px}
+input{padding:13px;border-radius:12px;border:1px solid #b89148;background:#171717;color:white;text-align:center;font-size:18px}
+.tree{position:relative;width:min(360px,90vw);height:460px;margin:25px auto}
+.tree:before{content:"";position:absolute;left:50%;top:25px;transform:translateX(-50%);width:0;height:0;border-left:165px solid transparent;border-right:165px solid transparent;border-bottom:390px solid #155b36}
+.trunk{position:absolute;bottom:0;left:calc(50% - 22px);width:44px;height:75px;background:#75452c}
+.star{position:absolute;top:0;left:calc(50% - 20px);font-size:40px;color:#f8d875;z-index:2}
+.slots{position:absolute;inset:65px 20px 80px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;z-index:3;align-content:center}
+.slot{border:2px dashed #e8d6a1;border-radius:12px;min-height:75px;background:#ffffff18;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f5dfad;font-size:13px}
+.slot img{width:100%;height:100%;object-fit:cover}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto}
+.photo{width:82px;height:82px;object-fit:cover;border:3px solid #e8d6a1;border-radius:9px;touch-action:none;cursor:grab}
+.gallery{display:grid;gap:26px;max-width:520px;width:100%;margin:auto}
+.gallery img{width:100%;border-radius:12px;border:1px solid #b89148}
+.dates,.phrases{display:grid;gap:18px;margin:25px auto;max-width:520px}
+.item{border:1px solid #a8874d;border-radius:14px;padding:18px;background:#ffffff09}
+.timer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.unit{padding:15px 10px;border:1px solid #a8874d;border-radius:12px;min-width:85px}
+.unit b{display:block;font-size:25px;color:#e8c77b}
+#ghost{position:fixed;width:82px;height:82px;object-fit:cover;z-index:99;pointer-events:none;border:3px solid #e8c77b;border-radius:9px}
 </style>
 </head>
-
 <body>
-<div id="snow"></div>
 
-<!-- PASSWORD -->
-<section id="passwordScreen" class="screen">
- <h1>❤️ A LITTLE SURPRISE ❤️</h1>
- <div class="panel">
-  <h2>For Farida & Mohamed</h2>
-  <p>Enter our secret password ❤️</p>
-  <input id="password" type="password"
-   placeholder="Password"
-   style="padding:13px;border-radius:12px;border:1px solid #b88b52;text-align:center">
-  <br>
-  <button class="btn" onclick="checkPassword()">Open ❤️</button>
-  <p id="error" style="color:#a22"></p>
- </div>
-</section>
-
-<!-- FIRST MESSAGE -->
-<section id="welcome" class="screen hidden">
- <h1>A LITTLE SURPRISE FOR YOU ❤️</h1>
- <h2>Farida & Mohamed</h2>
- <div class="panel">
-  <h3>حبيبي ❤️</h3>
-  سنة جديدة بتبدأ، وبجد عايزة أقولك إن أنا مبسوطة إننا سوا وبوجودك ديماً ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات. ❤️
-
-  <p>
-  يمكن مش عارفة السنة دي مخبيالنا إيه، بس عارفة إني عايزة أعيشها معاك، وأكون سبب ديماً في ضحكتك، وأفضل دايماً معاكي كل سنة وإنت أحلى حاجة حصلتلي وكل سنة وإنت أقرب شخص ليا.
-  </p>
-
-  <p>
-  يا رب تكون سنة حلوة وتحقق كل اللي نفسك فيه ونكون فيها سوا وأقرب لبعض من أي وقت فات.
-  </p>
-
-  بحبك أوي ويا رب كل السنين الجاية نبدأها ديماً وإحنا سوا. ❤️
- </div>
- <button class="btn" onclick="showCountdown()">Next ❤️</button>
-</section>
-
-<!-- COUNTDOWN -->
-<section id="countdownScreen" class="screen hidden">
- <h1>Happy New Year 2027 ❤️</h1>
- <h2>Countdown</h2>
- <div class="counter" id="newYearCounter"></div>
- <p>UNTIL THE NEW YEAR ❤️</p>
-
- <div class="panel">
-  <h3>Our Time Together ❤️</h3>
-  <p>من يوم 31/10/2024 وإحنا سوا</p>
-  <div class="counter" id="loveCounter"></div>
- </div>
-
- <p class="small">Every second with you is special ❤️</p>
- <button class="btn" id="previewBtn" onclick="revealTree()">Open Our Surprise ❤️</button>
- <p class="small">المفاجأة هتظهر بعد انتهاء العد التنازلي لرأس السنة.</p>
-</section>
-
-<!-- TREE -->
-<section id="main" class="screen hidden">
- <h1>Merry Christmas ❤️</h1>
- <h2>Our Little Christmas</h2>
- <p>كل ذكرى فيهم حكاية بحبها ❤️</p>
-
- <div id="treeArea">
-  <div id="tree">🎄</div>
-  <div id="ornaments"></div>
- </div>
-
- <div class="panel">
-  <h2>Our Unforgettable Memories ❤️</h2>
-  <div class="memory-list">
-   <p>30/10/2024 — أول مرة اتكلمنا ❤️</p>
-   <p>31/10/2024 — بداية حكايتنا ❤️</p>
-   <p>6/12/2024 — أول خروجة مع بعض ❤️</p>
-   <p>25/9/2026 — فاكر اليوم ده؟ ❤️</p>
-  </div>
- </div>
-
- <div class="panel" style="margin-top:20px">
-  <h2>❤️</h2>
-  <p>يارب كل السنين سوا</p>
-  <p>مبسوطة بوجودك وأننا سوا</p>
-  <p>بحبك</p>
-  <h3>Merry Christmas</h3>
-  <h3>Love you always ❤️</h3>
- </div>
-
- <button class="btn" onclick="playMusic()">▶ Play Our Song</button>
- <p class="small">Farida & Mohamed ❤️ Forever</p>
-</section>
-
-<!-- PHOTO VIEWER -->
-<div id="photoViewer" onclick="closePhoto()">
- <div class="panel" onclick="event.stopPropagation()">
-  <img id="viewerImage" src="" alt="Our memory">
-  <h3 id="viewerTitle"></h3>
-  <p id="viewerMessage"></p>
-  <button class="btn" onclick="closePhoto()">Close ❤️</button>
- </div>
+<section id="password" class="active">
+<div class="panel">
+<h1>A LITTLE SURPRISE FOR YOU ❤️</h1>
+<p>اكتب كلمة السر عشان تبدأ المفاجأة</p>
+<input id="pass" placeholder="Password">
+<p id="err"></p>
+<button class="btn" onclick="unlock()">دخول</button>
 </div>
+</section>
 
-<audio id="music" loop>
- <source src="" type="audio/mpeg">
-</audio>
+<section id="message">
+<div class="panel">
+<h1>To Mohamed ❤️</h1>
+<p>كل سنة وإنت طيب، ويا رب كل السنين نفضل سوا. مبسوطة بوجودك في حياتي وبكل لحظة جمعتنا، ونفسي نعيش ذكريات وأيام أحلى كتير.</p>
+<button class="btn" onclick="show('treePage')">Next</button>
+</div>
+</section>
+
+<section id="treePage">
+<div class="panel">
+<h1>علّق صورنا على الشجرة 🎄</h1>
+<p>اسحب كل صورة وحطها في مكان على الشجرة.</p>
+<div class="tree">
+<div class="star">★</div>
+<div class="slots" id="slots"></div>
+<div class="trunk"></div>
+</div>
+<div class="tray" id="tray"></div>
+<button class="btn" id="finishTree" disabled onclick="show('galleryPage')">كمّل المفاجأة</button>
+</div>
+</section>
+
+<section id="galleryPage">
+<div class="panel">
+<h1>ذكرياتنا ❤️</h1>
+<div class="gallery" id="gallery"></div>
+<button class="btn" onclick="show('wordsPage')">Next</button>
+</div>
+</section>
+
+<section id="wordsPage">
+<div class="panel">
+<h1>من قلبي ليك ❤️</h1>
+<div class="tree">
+<div class="star">★</div>
+<div class="slots" style="grid-template-columns:1fr">
+<div class="slot">يارب كل السنين سوا</div>
+<div class="slot">مبسوطة بوجودك وأننا سوا</div>
+<div class="slot">بحبك</div>
+</div>
+<div class="trunk"></div>
+</div>
+<button class="btn" onclick="show('datesPage')">Next</button>
+</div>
+</section>
+
+<section id="datesPage">
+<div class="panel">
+<h1>تواريخ مش بنساها</h1>
+<div class="dates">
+<div class="item"><h2>30/10/2024</h2>أول مرة اتكلمنا</div>
+<div class="item"><h2>6/12/2024</h2>أول خروجة مع بعض</div>
+<div class="item"><h2>25/9/2026</h2>فاكر اليوم ده؟</div>
+</div>
+<button class="btn" onclick="show('timerPage')">Next</button>
+</div>
+</section>
+
+<section id="timerPage">
+<div class="panel">
+<h1>كل وقتي معاك ❤️</h1>
+<p>من 31/10/2024 الساعة 12:00 منتصف الليل</p>
+<div class="timer" id="timer"></div>
+</div>
+</section>
 
 <script>
-const PASSWORD = "30/10";
-
-// New Year: Egypt time
-const newYear = new Date("2027-01-01T00:00:00+02:00");
-
-// Relationship start
-const relationshipStart = new Date("2024-10-31T00:00:00+02:00");
-
-// ضعوا صوركم الستة في مجلد images
-// بالأسماء photo1.jpg إلى photo6.jpg
-const memories = [
- {
-  image:"images/photo1.jpg",
-  title:"أول ذكرى ❤️",
-  message:"كل صورة معاك ليها حكاية حلوة."
- },
- {
-  image:"images/photo2.jpg",
-  title:"أجمل أيامنا ❤️",
-  message:"مبسوطة إنك في حياتي."
- },
- {
-  image:"images/photo3.jpg",
-  title:"ذكرياتنا ❤️",
-  message:"كل لحظة معاك غالية عندي."
- },
- {
-  image:"images/photo4.jpg",
-  title:"يوم مميز ❤️",
-  message:"نفسي نعيش ذكريات أحلى كتير."
- },
- {
-  image:"images/photo5.jpg",
-  title:"إنت وأنا ❤️",
-  message:"يارب نفضل دايماً سوا."
- },
- {
-  image:"images/photo6.jpg",
-  title:"آخر صورة ❤️",
-  message:"بحبك وكل سنة وإنت معايا."
- }
-];
-
-function checkPassword(){
- if(document.getElementById("password").value===PASSWORD){
-  document.getElementById("passwordScreen").classList.add("hidden");
-  document.getElementById("welcome").classList.remove("hidden");
- }else{
-  document.getElementById("error").textContent="Wrong password ❤️";
- }
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function unlock(){
+if(document.getElementById('pass').value.trim()==='30/10'){
+show('message');
+}else{
+document.getElementById('err').textContent='كلمة السر مش صحيحة، جرّب تاني';
+}
 }
 
-function showCountdown(){
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("countdownScreen").classList.remove("hidden");
+const files=Array.from({length:6},(_,i)=>'images/photo'+(i+1)+'.jpg');
+const slots=document.getElementById('slots');
+const tray=document.getElementById('tray');
+const gallery=document.getElementById('gallery');
+let placed=0,dragged=null,ghost=null;
+
+files.forEach((src,i)=>{
+let im=document.createElement('img');
+im.src=src;
+im.className='photo';
+im.dataset.src=src;
+im.alt='صورة '+(i+1);
+im.addEventListener('pointerdown',startDrag);
+tray.appendChild(im);
+
+let slot=document.createElement('div');
+slot.className='slot';
+slot.textContent='حط الصورة هنا';
+slots.appendChild(slot);
+
+let gi=document.createElement('img');
+gi.src=src;
+gi.alt='ذكرى '+(i+1);
+gallery.appendChild(gi);
+});
+
+function startDrag(e){
+dragged=e.currentTarget;
+ghost=document.createElement('img');
+ghost.id='ghost';
+ghost.src=dragged.dataset.src;
+document.body.appendChild(ghost);
+moveGhost(e);
+dragged.style.opacity='.3';
+e.preventDefault();
 }
-
-function updateCounters(){
- const now = new Date();
-
- let diff = Math.max(0,newYear-now);
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const minutes=Math.floor(diff%3600000/60000);
- const seconds=Math.floor(diff%60000/1000);
-
- document.getElementById("newYearCounter").innerHTML=`
- <div class="unit"><strong>${days}</strong><span>DAYS</span></div>
- <div class="unit"><strong>${hours}</strong><span>HOURS</span></div>
- <div class="unit"><strong>${minutes}</strong><span>MINUTES</span></div>
- <div class="unit"><strong>${seconds}</strong><span>SECONDS</span></div>`;
-
- let loveDiff=Math.max(0,now-relationshipStart);
- const ld=Math.floor(loveDiff/86400000);
- const lh=Math.floor(loveDiff%86400000/3600000);
- const lm=Math.floor(loveDiff%3600000/60000);
- const ls=Math.floor(loveDiff%60000/1000);
-
- document.getElementById("loveCounter").innerHTML=`
- <div class="unit"><strong>${ld}</strong><span>DAYS</span></div>
- <div class="unit"><strong>${lh}</strong><span>HOURS</span></div>
- <div class="unit"><strong>${lm}</strong><span>MINUTES</span></div>
- <div class="unit"><strong>${ls}</strong><span>SECONDS</span></div>`;
-
- if(now>=newYear){
-  revealTree();
- }
+function moveGhost(e){
+if(!ghost)return;
+ghost.style.left=(e.clientX-41)+'px';
+ghost.style.top=(e.clientY-41)+'px';
 }
-
-function revealTree(){
- document.getElementById("passwordScreen").classList.add("hidden");
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("countdownScreen").classList.add("hidden");
- document.getElementById("main").classList.remove("hidden");
-
- const area=document.getElementById("ornaments");
- if(area.children.length) return;
-
- memories.forEach((memory,index)=>{
-  const item=document.createElement("div");
-  item.className="ornament";
-  item.style.animationDelay=(index*1.3)+"s";
-  item.innerHTML=`
-   <div class="hanger"></div>
-   <img class="photo" src="${memory.image}" alt="Memory ${index+1}">
-   <div class="caption">❤️</div>`;
-  item.onclick=()=>openPhoto(memory);
-  area.appendChild(item);
- });
+document.addEventListener('pointermove',moveGhost);
+document.addEventListener('pointerup',e=>{
+if(!dragged)return;
+let target=document.elementFromPoint(e.clientX,e.clientY);
+let slot=target&&target.closest('#slots .slot');
+if(slot&&!slot.querySelector('img')){
+let img=document.createElement('img');
+img.src=dragged.dataset.src;
+img.alt='صورة معلقة';
+slot.textContent='';
+slot.appendChild(img);
+dragged.remove();
+placed++;
+if(placed===6)document.getElementById('finishTree').disabled=false;
+}else{
+dragged.style.opacity='1';
 }
+if(ghost)ghost.remove();
+ghost=null;
+dragged=null;
+});
 
-function openPhoto(memory){
- document.getElementById("viewerImage").src=memory.image;
- document.getElementById("viewerTitle").textContent=memory.title;
- document.getElementById("viewerMessage").textContent=memory.message;
- document.getElementById("photoViewer").style.display="flex";
+function update(){
+let start=new Date(2024,9,31,0,0,0);
+let now=new Date();
+let y=now.getFullYear()-start.getFullYear();
+let m=now.getMonth()-start.getMonth();
+let d=now.getDate()-start.getDate();
+if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+let base=new Date(start);
+base.setFullYear(base.getFullYear()+y);
+base.setMonth(base.getMonth()+m);
+base.setDate(base.getDate()+d);
+let ms=Math.max(0,now-base);
+let h=Math.floor(ms/3600000);
+let min=Math.floor(ms/60000)%60;
+let sec=Math.floor(ms/1000)%60;
+document.getElementById('timer').innerHTML=[
+['سنين',y],['شهور',m],['أيام',d],
+['ساعات',h],['دقائق',min],['ثواني',sec]
+].map(([n,v])=>'<div class="unit"><b>'+v+'</b>'+n+'</div>').join('');
 }
-
-function closePhoto(){
- document.getElementById("photoViewer").style.display="none";
-}
-
-function playMusic(){
- const audio=document.getElementById("music");
- if(!audio.src || audio.querySelector("source").src===""){
-  window.open("https://youtu.be/suoo4csd_WE?si=3QxA3WF83fjSKYrO","_blank");
-  return;
- }
- audio.play();
-}
-
-function makeSnow(){
- const snow=document.getElementById("snow");
- for(let i=0;i<35;i++){
-  const flake=document.createElement("span");
-  flake.className="snowflake";
-  flake.textContent="❄";
-  flake.style.left=Math.random()*100+"%";
-  flake.style.animationDuration=(5+Math.random()*9)+"s";
-  flake.style.animationDelay=Math.random()*8+"s";
-  flake.style.fontSize=(8+Math.random()*12)+"px";
-  snow.appendChild(flake);
- }
-}
-
-makeSnow();
-updateCounters();
-setInterval(updateCounters,1000);
+update();
+setInterval(update,1000);
 </script>
 </body>
 </html>
